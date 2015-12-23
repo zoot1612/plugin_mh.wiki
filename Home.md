@@ -1,59 +1,177 @@
 http://www.electrodragon.com/w/WI05_Wifi_Module
 
-AT commands list
+1. Configure WiFi parameter:
 
-    enqiry format example, AT+WMODE
-    Set format example, AT+WMODE=AP
-    Commands end up with <CR> carriage return.
-    Can use secureCRT serial tool, default settings as the picture shown below
+a) Socket protocol:UDP
 
-Wi05 secureCRT default.png
-Commands 	Description 	Parameter 	Examples(Enquiry/Set) 	Category
-E 	turn on/off return message info 	- 	AT+E 	administration
-WMODE 	Check module working mode (AP/STA/AP+STA) 	AP, STA, AP+STA 	AT+WMODE; AT+WMODE=AP 	administration
-ENTM 	enter into data communication mode 	- 	AT+ENTM 	administration
-TMODE 	set/check data mode 	throughput: uart data communication, cmd: commands mode, pwm: GPIO mode 	AT+TMODE 	administration
-MID 	Check module ID 	- 	AT+MID 	administration
-RELD 	return to factory mode 	- 	AT+RELD 	administration
-Z 	Restart module 	- 	AT+Z 	administration
-H 	Help command 	- 	AT+H 	administration
-CFTGF 	copy user configuration to factory configuration 	- 	AT+CFTGF 	administration
-UART 	Check UART settings 	AT+UART=baud rate (115200), data bit(8), stop bit (1 or 2), parity (None, even, odd), flow control(NFC, FC) 	AT+UART; AT+UART=1200,8,1,NONE,NFC 	UART
-Ping 	network command ping 	AT+ping=IP address 	AT+PING 	PING
-SEND 	Send TCP data 	AT+send=(data length), enter data to send within 3 seconds after commands 	AT+send=10 	Socket A
-RECV 	receive TCP data 	AT+recv=(data length), enter data to receive within 3 seconds after commands 	AT+recv=10 	Socket A
-NETP 	check/set socket protocol 	TCP, UPD 	AT+NETP; AT+NETP=UPD, Client, 9090, 10.10.254.22 	Socket A
-MAXSK 	maximum TCP client connected number 	1~5 	AT+MAXSK; AT+MAXSK=10 	socket A
-TCPLK 	check if TCP connection is made 	on/off 	AT+TCPLK 	Socket A
-TCPTO 	check/set TCP time out 	unit is seconds 	AT+TCPTO; AT+TCPTO=400 	Socket A
-TCPDIS 	set on/off TCP connection 	on/off 	AT+TCPDIS; AT+TCPDIS=on 	Socket A
-SNDB 	Send TCP data via TCP-B 	AT+send=(data length), enter data to send within 3 seconds 	AT+SNDB; AT+SNDB=10 	Socket B
-RCVB 	receive TCP data via TCP-B 	AT+recv=(data length), enter data to receive within 3 seconds 	AT+RCVB; AT+RCVB=10 	Socket B
-SOCKB 	check/set socket protocol via TCP-B 	TCP, UPD 	AT+SOCKB; AT+SOCKB=TCP, 9090, 10.10.254.22 	Socket B
-TCPLKB 	check if TCP connection is made via TCP-B 	on/off 	AT+TCPLKB 	Socket B
-TCPTOB 	check/set TCP time out via TCP-B 	- 	AT+TCPTOB; AT+TCPTOB=400 	Socket B
-TCPDISB 	set on/off TCP connection via TCP-B 	on/off 	AT+TCPDISB; AT+ TCPDISB=on 	Socket B
-WSSSID 	Check/set associated access point ID SSID 		AT+WSSSID; AT+WSSSID=Electrodragon 	STA Commands
-WSKEY 	Check/set encryption parameters 	AT+WSKEY=auth(open, shared, WPAPSK, WPA2PSK),encryp(None, WEP-H, WEP-A, TKIP, AES), key 	AT+WSKEY; AT+WSKEY=WPA2PSK, TKIP, Electrodragon 	STA Commands
-WANN 	Check/set STA parameters 	AT+WANN=mode(static,DHCP), address, mask, gateway 	AT+WANN; - 	STA Commands
-WSMAC 	Check/set MAC parameters 	AT+WSMAC=8888 (default value), mac address 	AT+WSMAC; AT+WSMAC=8888, D8B0CFFF1234 	STA Commands
-WSLK 	Check/set wireless link status 		AT+WSLK 	STA Commands
-WSCAN 	search AP 		AT+WSCAN 	STA Commands
-WSDNS 	Check/set DNS address in STA mode 		AT+WSDNS; AT+WSDNS=10.10.100.254 	STA Commands
-LANN 	Check/set AP parameters 	AT+LANN=ipaddress, mask 	- 	AP Commands
-WAP 	Check/set wifi parameters 	AT+WAP=wifi mode (11BGN, 11B, 11BG), ssid, channel (only 1 now) 	AT+WAP; AT+WAP=11BGN, Electrodrgon, 1 	AP Commands
-WAKEY 	Check/set encryption parameters 	AT+WAKEY=auth(open, WPA2PSK),encryp(None, AES), key 	AT+WAKEY; AT+WAKEY=WPA2PSK, AES, ELectrdragon 	AP Commands
-WAMAC 	Check/set MAC parameters 	(DO not use this, please contact us to set otherwise it will cause problems) 	AP Commands
-WADHCP 	Check/set DHCP server status 	on/off 	AT+WADHCP; AT+WADHCP=on 	AP Commands
-WALK 	Check MAC address of connected STAs 	- 	AT+WALK 	AP Commands
-WALKIND 	Check/set connection status 	- 	AT+WALKIND; AT+WALKIND=on 	AP Commands
-NTPRF 	check/set time correction interval 	0~720, unit in minutes 	AT+NTPRF; AT+NTPRF=5 	Others
-NTPEN 	turn on/oof tiem correction 	- 	AT+NTPEN; AT+NTPEN=on 	Others
-NTPTM 	check time 	- 	AT+NTPTM 	Others
-WRMID 	Set module ID 	- 	AT+WRMID=Eletrodragon 	Others
-MDCH 	set module wifi auto switch function; on, off, auto, or time interval from 3-120 fro moduel to restart when it has error 	- 	AT+MDCH; AT+MDCH=Auto 	Others
-TXPWR 	set module power level 	0-24, each value equa to -0.5dbm, so 1 equa to -0.5dbm, default 0 is 24 dbm 	AT+TXPWR; AT+TXPWR=5 	Others
-WPS 	turn on module WPS function 	- 	AT+WPS 	Others
-SMTLK 	turn on module smart link function 	- 	AT+SMTLK 	Others
-LPTIO 	turn on/off ready, link indication function 	on: ready, link, wps functions mapped to pins 	AT+LPTIO; AT+LPTIO=on 	Others
-GPIO/PWM mode
+b) Port of phone(local):48899
+
+c) Port of WiFi module(remote): 48899
+
+d) Please refer to”2. WiFi configuration communication protocol” to learn protocol’s commands.
+
+e) Protocol’s user manual:
+
+i. Please use phone to send”HF-A11ASSISTHREAD”by UDP broadcast(broadcast 
+
+Notes:
+
+MID for bulb with internetcontrol function:HF-LPB100-ZJ200
+
+MID for bulb without internetcontrol function:HF-LPB100-ZJ011
+
+ii. After got returned string,send”+ok” to let module to entre to command mode.
+
+iii. After entre to command mode,module can recieve AT commands.In additonal,phone need to send an 
+
+iv. Then,send”AT+...”to control wifi devices,such as 
+
+v. Exist command mode by the command”AT+Q”
+
+vi. Must keep phone and module in a same LAN.If STA and phone were connected to one router,phone 
+
+2. Control:
+
+a) Socket protocol:TCP
+
+b) Phone Port(local) : random
+
+c) Module Port(remote): 5577
+
+d) Pls refer to”3.WIFI CCT bulb communication protocol.xls” to learn protocol’s commands.
+
+3. Internet control protocol description:
+
+a) Server need to open programs to creat TCP Server to listen to special Port:8801.
+
+b) Configure module internetcontrol function:
+
+i. AT+SOCKB= TCP, [Port],[server domain or IP address]\r,such 
+
+ii. AT+Z\r
+
+c) After restarting,module will creat stable TCP connection,IP and Port will same as previous 
+
+setting.Then,module will send heartbeat packet per 2 minutes :MAC address]+”,”+[MID] 
+
+(Don't omit”,”,such as”ACCF232C147E,HF-LPB100-ZJ011”.
+
+d) After got commands,server can save module Mac address and keep connection.According to Mac 
+
+address,server can send relevant commands of control protocol.Then,it achieved internetcontrol 
+
+function.Please refer to”3.WIFI CCT bulb communication protocol”
+
+address:xx.xx.xx.255,port:48899).Module will return an string to phone,format is IP,MAC,MID,such 
+
+as 10.10.123.3,ACCF232C147E,HF-LPB100-ZJ011.
+
+command within 1 minute or send”AT+W” to keep connection.
+
+commands”AT+WMODE,AT+WSKEY,AT+WSSSID” can connect bulb(s) to router(s).
+
+can find all of STA and configure different modules.
+
+as”AT+SOCKB=TCP,8888,cwcom.vicp.net\r”
+
+Restart module
+
+4. Application Examples(Single Mode):
+
+a) Creat UDP,module port:48899,module IP:10.10.123.255  Send string:HF-A11ASSISTHREAD,then 
+
+phone will got a returned value  about IP,MAC,MID,such as 10.10.123.3,ACCF232C147E,HF-LPB100-
+
+ZJ011.
+
+b) Creat TCP connection,module port:5577,module IP:10.10.123.3(same as returned IP);
+
+c) After connection succeeded,phone can send commands now.For example,if you send”81 8A 8B 96”,you 
+
+will got returned value.
+
+Please refer to video:video 1_single mode.mp4
+
+5. Application Example(Internet Control Mode):
+
+a) Connect controllers to router
+
+Please refer to”2. WiFi configuration communication protocol”to configure controllers:
+
+For example:
+
+Send:HF-A11ASSISTHREAD
+
+Return:10.10.123.3, ACCF232BF48A,HF-LPB100-ZJ011
+
+Send:+ok
+
+Send:AT+WSSSID=YanFa2\r  \\YanFa2 is SSID of router 
+
+Send:AT+WSKEY=WPAPSK,TKIP,12345678\r  \\Password of rouer and encryption algorithm
+
+Send:AT+WMODE=STA\r    \\ Set STA mode
+
+Then,restart controller and connect phone to router;
+
+b) Scan modules by router:
+
+i. Connect phone to router”YanFa2”（above configured router）,
+
+ii. Creat UDP,module port:48899,module IP:192.168.2.255,send string”HF-A11ASSISTHREAD”,then 
+
+get module's IP address
+
+Notice:192.168.2.255 is broadcast IP
+
+c) Configurate internet control function:
+
+Please refer”2. WiFi configuration communication protocol” to configurate this function:
+
+Send:HF-A11ASSISTHREAD
+
+Return:192.168.2.224, ACCF232BF48A,HF-LPB100-ZJ011
+
+Send:+ok
+
+\\ Set internetserver's IP and TCP port
+
+Send:AT+SOCKB=TCP,8888,cwcom.vicp.net\r    
+
+\\Restarting module   
+
+AT+Z\r
+
+If setting is right and server's encryption algorithm works well,internetserver will receive an connection 
+
+demand.After connnection succeeded,phone will recieve an command”ACCF232C147E,HF-LPB100-ZJ011” 
+
+per 2 minutes.It would be better to return Bytes:0x00 to keep connection.
+
+d) Send control command:
+
+Send:81 8A 8B 96  
+
+Then,module will returns bulb’s status to phone.
+
+Please refer to video:”Video 2 connect phone to router and internetmode.mp4”
+
+6. Protocol command example(CCT version)
+
+a) Sync time command： 
+
+Send:10 14 0f 01 06 0b 14 0e 02 00 0f 78
+
+//Sync time：2014-01-06 11:20:14,Tuesday
+
+b) Set timer content command)：
+
+Send:21 f0 00 00 00 0b 1e 00 3c 00 ff 00 00 00 f0 f0 0f 01 06 0c 00 00 00 00 00 00 00 
+
+00 0f f0 0f 01 06 0c 05 00 00 61 7c 7c 00 00 f0 0f 00 00 00 00 00 00 00 00 00 00 00 00 
+
+00 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 0f 00 00 00 00 00 00 00 00 00 00 00 00 
+
+00 00 f0 03
+
+//Pls check following pictures for timer content：
